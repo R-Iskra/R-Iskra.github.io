@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ryan Iskra · Game Systems, Software &amp; Data</title>
+    <meta
+      name="description"
+      content="Portfolio of Ryan Iskra, a Montana Tech computer science graduate building C++ game systems, Java matchmaking and Python data pipelines."
+    />
+    <meta name="theme-color" content="#0b0d10" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ryan Iskra · Game Systems, Software &amp; Data" />
+    <meta
+      property="og:description"
+      content="Game systems, matchmaking and data pipelines by a Montana Tech computer science graduate."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&amp;family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/dust.js" defer></script>
+    <script src="js/matchmaker.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <canvas class="dust" aria-hidden="true"></canvas>
+
+    <header class="site-header">
+      <nav class="container nav" aria-label="Main">
+        <a class="nav-name" href="#top">Ryan Iskra</a>
+        <ul class="nav-links">
+          <li><a href="#journal">Journal</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#records">Records</a></li>
+          <li><a href="#letters">Letters</a></li>
+          <li><a href="https://github.com/R-Iskra">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container" id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <img class="hero-emblem" src="assets/emblem.svg" alt="" width="170" height="170" />
+        <h1 id="hero-title">Ryan Iskra</h1>
+        <p class="hero-tagline">Systems, data, and the quiet machinery under games.</p>
+        <p class="hero-intro">
+          Computer science graduate, Montana Tech, December 2026. I build the backend: game systems,
+          matchmaking and data pipelines. Seeking entry-level roles in game development, software
+          engineering and data.
+        </p>
+      </section>
+
+      <div class="divider">
+        <img src="assets/ornaments/crest.svg" alt="" width="320" height="64" />
+      </div>
+
+      <!-- ============ Journal ============ -->
+      <section class="section" id="journal" aria-labelledby="journal-title">
+        <div class="journal-list">
+          <header class="section-head">
+            <h2 id="journal-title">Journal</h2>
+            <p>Open an entry to read it.</p>
+          </header>
+
+          <ul class="entry-grid">
+            <li>
+              <a class="entry-card" href="#game-systems">
+                <img
+                  class="icon"
+                  src="assets/icons/game-systems.svg"
+                  alt=""
+                  width="36"
+                  height="36"
+                />
+                <h3>Game Systems</h3>
+                <p>State machines and an event bus, built to drop into any engine.</p>
+                <small>C++17 · 59 tests</small>
+              </a>
+            </li>
+            <li>
+              <a class="entry-card" href="#matchmaking">
+                <img
+                  class="icon"
+                  src="assets/icons/matchmaking.svg"
+                  alt=""
+                  width="36"
+                  height="36"
+                />
+                <h3>Matchmaking</h3>
+                <p>Fair 5v5 teams from rank, hidden rating and time in queue.</p>
+                <small>Java · 100,000 players</small>
+              </a>
+            </li>
+            <li>
+              <a class="entry-card" href="#lol-meta">
+                <img class="icon" src="assets/icons/lol-meta.svg" alt="" width="36" height="36" />
+                <h3>League Meta</h3>
+                <p>A Riot API pipeline into layered SQLite and champion insight.</p>
+                <small>Python · SQL · 50,000 matches</small>
+              </a>
+            </li>
+            <li>
+              <a class="entry-card" href="#home-server">
+                <img
+                  class="icon"
+                  src="assets/icons/home-server.svg"
+                  alt=""
+                  width="36"
+                  height="36"
+                />
+                <h3>Home Server</h3>
+                <p>A retired gaming PC running 10+ self-hosted services.</p>
+                <small>Linux · Proxmox</small>
+              </a>
+            </li>
+            <li>
+              <a class="entry-card is-unfinished" href="#naviwrapped">
+                <img
+                  class="icon"
+                  src="assets/icons/naviwrapped.svg"
+                  alt=""
+                  width="36"
+                  height="36"
+                />
+                <h3>NaviWrapped</h3>
+                <p>A year-in-review for music played through a self-hosted server.</p>
+                <small>Go · SQLite · <em>unfinished</em></small>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- One article per journal entry. The script shows one at a time;
+           without the script they all show here, one after another. -->
+        <div class="entry-view">
+          <a class="back-link" href="#journal">← Back to the journal</a>
+
+          <article class="entry-page" id="game-systems" aria-labelledby="game-systems-title">
+            <header class="entry-header">
+              <img class="icon" src="assets/icons/game-systems.svg" alt="" width="54" height="54" />
+              <div>
+                <h2 id="game-systems-title">Game Systems</h2>
+                <p class="entry-meta">Independent study · Fall 2026</p>
+              </div>
+            </header>
+            <p class="entry-aim">
+              An engine-agnostic C++17 library of reusable gameplay systems, each shipped with a
+              design doc, an example and tests.
+            </p>
+            <div class="entry-columns">
+              <div>
+                <h3>What I built</h3>
+                <ul class="diamond-list">
+                  <li>
+                    Finite state machine with enter, update and exit guarantees, and reentrancy
+                    guards that turn unsafe calls from callbacks into immediate errors
+                  </li>
+                  <li>
+                    Type-safe publish/subscribe event bus using std::type_index and type erasure,
+                    with move-only RAII subscription handles
+                  </li>
+                  <li>
+                    59 Catch2 test cases run through CTest, covering nested publishes, unsubscribing
+                    mid-publish and throwing callbacks
+                  </li>
+                </ul>
+                <h3>Still unwritten</h3>
+                <ul class="diamond-list is-planned">
+                  <li>Pathfinding</li>
+                  <li>Behavior trees</li>
+                  <li>Perception</li>
+                  <li>Inventory</li>
+                  <li>Save and load</li>
+                </ul>
+                <p class="entry-stack">C++17 · CMake · Catch2 · CTest</p>
+                <a class="code-link" href="https://github.com/R-Iskra/game-systems"
+                  >Read the code on GitHub →</a
+                >
+              </div>
+              <figure>
+                <svg
+                  class="fsm"
+                  viewBox="0 0 420 250"
+                  role="img"
+                  aria-label="Platformer state machine from the repo example: Idle, Walk and Jump, with Hurt forced in from any state"
+                >
+                  <defs>
+                    <marker
+                      id="fsm-arrowhead"
+                      viewBox="0 0 10 10"
+                      refX="9"
+                      refY="5"
+                      markerWidth="7"
+                      markerHeight="7"
+                      orient="auto"
+                    >
+                      <path d="M0 0L10 5L0 10Z" fill="currentColor" />
+                    </marker>
+                  </defs>
+                  <g class="fsm-transitions" marker-end="url(#fsm-arrowhead)">
+                    <path d="M122 44H296" />
+                    <path d="M298 62H124" />
+                    <path d="M104 76Q120 140 172 160" />
+                    <path d="M318 76Q302 140 250 160" />
+                    <path d="M158 196Q40 206 52 80" />
+                    <path class="is-forced" d="M362 162V194" />
+                  </g>
+                  <g class="fsm-states">
+                    <rect x="20" y="30" width="100" height="46" />
+                    <text x="70" y="58">Idle</text>
+                    <rect x="300" y="30" width="100" height="46" />
+                    <text x="350" y="58">Walk</text>
+                    <rect x="160" y="160" width="100" height="46" />
+                    <text x="210" y="188">Jump</text>
+                    <rect class="is-forced" x="312" y="196" width="100" height="40" />
+                    <text x="362" y="221">Hurt</text>
+                  </g>
+                  <g class="fsm-labels">
+                    <text x="210" y="36">move</text>
+                    <text x="210" y="80">stop</text>
+                    <text x="156" y="124">jump</text>
+                    <text x="264" y="124">jump</text>
+                    <text x="48" y="218">lands</text>
+                    <text x="362" y="140">damage</text>
+                    <text x="362" y="154">from any state</text>
+                  </g>
+                </svg>
+                <figcaption>
+                  The platformer example from the repo. Each state gets enter, update and exit
+                  calls, transitions are checked every update, and a damage system can force Hurt
+                  from any state.
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="entry-page" id="matchmaking" aria-labelledby="matchmaking-title">
+            <header class="entry-header">
+              <img class="icon" src="assets/icons/matchmaking.svg" alt="" width="54" height="54" />
+              <div>
+                <h2 id="matchmaking-title">Matchmaking</h2>
+                <p class="entry-meta">Personal project · 2026</p>
+              </div>
+            </header>
+            <p class="entry-aim">
+              A skill-based 5v5 matchmaking engine that balances visible rank, hidden skill rating
+              and time in queue.
+            </p>
+            <div class="entry-columns">
+              <div>
+                <h3>What I built</h3>
+                <ul class="diamond-list">
+                  <li>
+                    Seeds each match from the longest-waiting player so nobody starves in queue, and
+                    widens the skill window the longer they wait
+                  </li>
+                  <li>
+                    Splits teams with a snake draft and rejects matches whose team averages are too
+                    far apart
+                  </li>
+                  <li>
+                    Benchmarked from 10,000 to 1,000,000 players; the results drove a planned O(N²
+                    log N) redesign
+                  </li>
+                </ul>
+                <p class="entry-stack">Java · Algorithms · Benchmarking</p>
+                <a
+                  class="code-link"
+                  href="https://github.com/R-Iskra/Competitive-Matchmaking-Algorithm"
+                  >Read the code on GitHub →</a
+                >
+              </div>
+              <div>
+                <!-- Shown by the script, which also runs the simulation. -->
+                <figure class="matchmaker" hidden>
+                  <div class="sim">
+                    <canvas
+                      role="img"
+                      aria-label="Live simulation: players join a queue and are grouped into balanced five-versus-five matches"
+                    ></canvas>
+                    <p class="sim-stats">Starting…</p>
+                  </div>
+                  <figcaption>
+                    The same rules and settings as the Java code, running live in your browser on a
+                    smaller queue. Dot color is skill rating; the faint ring grows as a player
+                    waits.
+                  </figcaption>
+                </figure>
+                <h3>Benchmark</h3>
+                <ul class="bars">
+                  <li>
+                    <span>10,000 players</span><span class="bar" style="--value: 8%"></span
+                    ><span>0.46 ms</span>
+                  </li>
+                  <li>
+                    <span>100,000 players</span><span class="bar" style="--value: 100%"></span
+                    ><span>5.74 ms</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="entry-page" id="lol-meta" aria-labelledby="lol-meta-title">
+            <header class="entry-header">
+              <img class="icon" src="assets/icons/lol-meta.svg" alt="" width="54" height="54" />
+              <div>
+                <h2 id="lol-meta-title">League Meta</h2>
+                <p class="entry-meta">Data Mining course · 2026</p>
+              </div>
+            </header>
+            <p class="entry-aim">
+              An end-to-end pipeline that collected about 50,000 high-elo matches from the Riot
+              Games API and turned them into champion-level insight.
+            </p>
+            <div class="entry-columns">
+              <div>
+                <h3>What I built</h3>
+                <ul class="diamond-list">
+                  <li>Rate-limited API client with sliding-window limits and retries</li>
+                  <li>
+                    Three-layer SQLite design (raw JSON, clean tables, derived stats), so every
+                    stage is safe to re-run
+                  </li>
+                  <li>
+                    SQL and pandas analysis of win rates, pick and ban presence, matchups and
+                    synergies by patch
+                  </li>
+                </ul>
+                <p class="entry-stack">Python · SQL · SQLite · pandas · Jupyter</p>
+                <a class="code-link" href="https://github.com/R-Iskra/LOL-Meta-Analysis"
+                  >Read the code on GitHub →</a
+                >
+              </div>
+              <figure>
+                <img
+                  src="assets/lol-best-champions.png"
+                  alt="Bar chart of top mid-lane win rates, patch 16.10, Master and above"
+                  width="1420"
+                  height="580"
+                  loading="lazy"
+                />
+                <figcaption>
+                  Top mid-lane win rates, patch 16.10, Master+. From the project notebook.
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="entry-page" id="home-server" aria-labelledby="home-server-title">
+            <header class="entry-header">
+              <img class="icon" src="assets/icons/home-server.svg" alt="" width="54" height="54" />
+              <div>
+                <h2 id="home-server-title">Home Server</h2>
+                <p class="entry-meta">Personal project · ongoing</p>
+              </div>
+            </header>
+            <p class="entry-aim">
+              A retired gaming PC rebuilt as a Proxmox VE server running 10+ self-hosted services:
+              media streaming, file sharing, an offline Wikipedia mirror and a Minecraft server.
+            </p>
+            <div class="entry-columns">
+              <div>
+                <h3>What I built</h3>
+                <ul class="diamond-list">
+                  <li>
+                    Caddy reverse proxy, Pi-hole DNS filtering and NetBird VPN for remote access
+                  </li>
+                  <li>Firewall rules and locked-down container networking</li>
+                  <li>Bash script and cron job that automate downloads of a GOG game library</li>
+                </ul>
+                <p class="entry-stack">Linux · Proxmox · Bash · Networking</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="entry-page" id="naviwrapped" aria-labelledby="naviwrapped-title">
+            <header class="entry-header">
+              <img class="icon" src="assets/icons/naviwrapped.svg" alt="" width="54" height="54" />
+              <div>
+                <h2 id="naviwrapped-title">NaviWrapped</h2>
+                <p class="entry-meta">Personal project · 2026 · <em>unfinished</em></p>
+              </div>
+            </header>
+            <p class="entry-aim">
+              A self-hosted, Spotify Wrapped-style year in review for music played through a
+              Navidrome server.
+            </p>
+            <div class="entry-columns">
+              <div>
+                <h3>What I built</h3>
+                <ul class="diamond-list">
+                  <li>Go HTTP server with a ListenBrainz-compatible scrobble endpoint</li>
+                  <li>
+                    Normalized seven-table SQLite schema for listens, songs, albums, artists and
+                    genres
+                  </li>
+                </ul>
+                <h3>Still unwritten</h3>
+                <ul class="diamond-list is-planned">
+                  <li>Stats layer</li>
+                  <li>React front end</li>
+                  <li>Docker packaging</li>
+                </ul>
+                <p class="entry-stack">Go · SQLite · REST</p>
+                <a class="code-link" href="https://github.com/R-Iskra/NaviWrapped"
+                  >Read the code on GitHub →</a
+                >
+              </div>
+            </div>
+          </article>
+
+          <!-- Side arrows to the previous and next entry. The script fills in the links. -->
+          <nav class="page-turn" aria-label="Other journal entries" hidden>
+            <a class="page-turn-prev" href="#journal">
+              <img src="assets/ornaments/arrow.svg" alt="" width="80" height="200" />
+              <span class="page-turn-label"></span>
+            </a>
+            <a class="page-turn-next" href="#journal">
+              <img src="assets/ornaments/arrow.svg" alt="" width="80" height="200" />
+              <span class="page-turn-label"></span>
+            </a>
+          </nav>
+        </div>
+      </section>
+
+      <div class="divider">
+        <img src="assets/ornaments/crest.svg" alt="" width="320" height="64" />
+      </div>
+
+      <!-- ============ Skills ============ -->
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <header class="section-head">
+          <h2 id="skills-title">Skills</h2>
+          <p>Languages, tools and infrastructure I've used across my degree and projects.</p>
+        </header>
+
+        <h3 class="subheading">Core stack</h3>
+        <dl class="core-stack">
+          <div>
+            <dt>C++</dt>
+            <dd>
+              Game Systems Library: a state machine and type-safe event bus, built with CMake and
+              covered by 59 Catch2 tests
+            </dd>
+          </div>
+          <div>
+            <dt>Java</dt>
+            <dd>
+              Matchmaking: rank and hidden-rating matchmaking, stress-tested at 100,000 players in
+              5.74 ms
+            </dd>
+          </div>
+          <div>
+            <dt>Python &amp; pandas</dt>
+            <dd>
+              League Meta: a rate-limited Riot API client, data cleaning and analysis in Jupyter
+            </dd>
+          </div>
+          <div>
+            <dt>SQL &amp; SQLite</dt>
+            <dd>
+              A three-stage raw, clean and derived database design holding about 50,000 matches
+            </dd>
+          </div>
+          <div>
+            <dt>Linux &amp; Proxmox</dt>
+            <dd>
+              A home server running 10+ self-hosted services in locked-down containers, with
+              cron-automated scripts
+            </dd>
+          </div>
+          <div>
+            <dt>Networking</dt>
+            <dd>
+              Caddy reverse proxy, Pi-hole DNS filtering and NetBird VPN access on that same server
+            </dd>
+          </div>
+        </dl>
+
+        <!-- The script adds the item count next to each category. -->
+        <h3 class="subheading">Full toolbox</h3>
+        <dl class="toolbox">
+          <div class="toolbox-row">
+            <dt>Languages</dt>
+            <dd>
+              <ul>
+                <li>C++</li>
+                <li>Java</li>
+                <li>Python</li>
+                <li>SQL</li>
+                <li>Bash</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="toolbox-row">
+            <dt>Frameworks &amp; Libraries</dt>
+            <dd>
+              <ul>
+                <li>Catch2</li>
+                <li>pandas</li>
+                <li>matplotlib</li>
+                <li>seaborn</li>
+                <li>requests</li>
+                <li>python-dotenv</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="toolbox-row">
+            <dt>Data</dt>
+            <dd>
+              <ul>
+                <li>SQLite</li>
+                <li>Jupyter</li>
+                <li>Riot Games API</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="toolbox-row">
+            <dt>Infrastructure</dt>
+            <dd>
+              <ul>
+                <li>Linux</li>
+                <li>Proxmox VE</li>
+                <li>Caddy</li>
+                <li>Pi-hole</li>
+                <li>NetBird</li>
+                <li>cron</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="toolbox-row">
+            <dt>Tools</dt>
+            <dd>
+              <ul>
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>CMake</li>
+                <li>CTest</li>
+                <li>Maven</li>
+                <li>GCC</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="toolbox-row">
+            <dt>Domains</dt>
+            <dd>
+              <ul>
+                <li>Gameplay systems</li>
+                <li>State machines</li>
+                <li>Event-driven design</li>
+                <li>Matchmaking algorithms</li>
+                <li>Data pipelines</li>
+                <li>REST API integration</li>
+                <li>Rate limiting</li>
+                <li>Relational schema design</li>
+                <li>DNS &amp; reverse proxies</li>
+                <li>VPN networking</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="toolbox-row">
+            <dt>Practices</dt>
+            <dd>
+              <ul>
+                <li>Unit testing</li>
+                <li>Stress testing &amp; benchmarking</li>
+                <li>Data cleaning</li>
+                <li>Technical documentation</li>
+                <li>Version control</li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="divider">
+        <img src="assets/ornaments/crest.svg" alt="" width="320" height="64" />
+      </div>
+
+      <!-- ============ Records ============ -->
+      <section class="section" id="records" aria-labelledby="records-title">
+        <header class="section-head">
+          <h2 id="records-title">Records</h2>
+          <p>Education and work.</p>
+        </header>
+
+        <div class="records">
+          <div>
+            <h3 class="subheading">Education</h3>
+            <ol class="timeline">
+              <li class="record">
+                <p class="record-date">
+                  <time datetime="2024-08">Aug 2024</time> to
+                  <time datetime="2026-12">Dec 2026</time>
+                </p>
+                <h4>BS Computer Science</h4>
+                <p class="record-place">Montana Technological University</p>
+                <p>
+                  Focus: game systems, algorithms and data analysis. Independent study: the Game
+                  Systems library.
+                </p>
+              </li>
+              <li class="record">
+                <p class="record-date">
+                  <time datetime="2023-08">Aug 2023</time> to
+                  <time datetime="2024-05">May 2024</time>
+                </p>
+                <h4>AS Computer Science</h4>
+                <p class="record-place">Flathead Valley Community College</p>
+              </li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="subheading">Work</h3>
+            <ol class="timeline">
+              <li class="record">
+                <p class="record-date"><time datetime="2026-06">Jun 2026</time> to now</p>
+                <h4>Retail Associate</h4>
+                <p class="record-place">The UPS Store · Whitefish, MT</p>
+                <p>Shipping, returns and large-format print jobs in a fast-paced store.</p>
+              </li>
+              <li class="record">
+                <p class="record-date">
+                  <time datetime="2022-03">Mar 2022</time> to
+                  <time datetime="2026-02">Feb 2026</time>
+                </p>
+                <h4>Team Member</h4>
+                <p class="record-place">Target · Kalispell, MT</p>
+                <p>
+                  Trained new team members across departments, led a backstock reorganization, and
+                  supported guests in electronics and Guest Services, part time through school.
+                </p>
+              </li>
+              <li class="record">
+                <p class="record-date">
+                  <time datetime="2021-04">Apr 2021</time> to
+                  <time datetime="2022-03">Mar 2022</time>
+                </p>
+                <h4>Team Member</h4>
+                <p class="record-place">Panera Bread · Kalispell, MT</p>
+                <p>Trained new team members across front counter, kitchen and drive-thru.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider">
+        <img src="assets/ornaments/crest.svg" alt="" width="320" height="64" />
+      </div>
+
+      <!-- ============ Letters ============ -->
+      <section class="section letters" id="letters" aria-labelledby="letters-title">
+        <h2 id="letters-title">Letters</h2>
+        <p>
+          I'm available now for full-time roles in game development, software engineering and data,
+          remote or relocating from Kalispell, Montana.
+        </p>
+        <ul class="contact-links">
+          <li>
+            <a href="mailto:ryanmiskra@gmail.com">Email <small>ryanmiskra@gmail.com</small></a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/r-iskra">LinkedIn <small>r-iskra</small></a>
+          </li>
+          <li>
+            <a href="https://github.com/R-Iskra">GitHub <small>R-Iskra</small></a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <img class="footer-emblem" src="assets/emblem.svg" alt="" width="34" height="34" />
+      <ul class="footer-links">
+        <li><a href="mailto:ryanmiskra@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/r-iskra">LinkedIn</a></li>
+        <li><a href="https://github.com/R-Iskra">GitHub</a></li>
+      </ul>
+      <p>© 2026 Ryan Iskra</p>
+    </footer>
+  </body>
+</html>

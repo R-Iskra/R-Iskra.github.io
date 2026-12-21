@@ -1,0 +1,1103 @@
+/* ==========================================================================
+   R. Iskra portfolio
+   Dark "old journal" theme: Cinzel for headings, EB Garamond for text.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Fonts */
+  --font-display: 'Cinzel', serif;
+  --font-body: 'EB Garamond', serif;
+
+  /* Colors. "Bone" is the main text color; the accent is a pale blue glow.
+     The -rgb values are for see-through shades: rgb(var(--bone-rgb) / 50%). */
+  --bone-rgb: 232 228 218;
+  --accent-rgb: 207 227 230;
+  --color-bg: #0b0d10;
+  --color-text: rgb(var(--bone-rgb));
+  --color-text-soft: #d6d1c6;
+  --color-text-italic: #c9c4b8;
+  --color-text-muted: #a9a49a;
+  --color-text-dim: #7f7b73;
+  --color-accent: rgb(var(--accent-rgb));
+  --color-line: rgb(var(--bone-rgb) / 16%);
+  --color-card: rgb(11 13 16 / 72%);
+
+  /* Layout */
+  --nav-height: 58px;
+  --content-width: 1120px;
+}
+
+/* Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* --header-offset is the sticky header's real height, kept up to date by the
+   script (the nav wraps onto two rows on phones). */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-offset, var(--nav-height)) + 12px);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 120% 70% at 50% 0%, #1d232b 0%, #12161b 40%, var(--color-bg) 75%) fixed,
+    var(--color-bg);
+  color: var(--color-text);
+  font: 17px/1.6 var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Headings that only receive focus from the script don't need a ring. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.container {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 8px 14px;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  color: var(--color-text);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Drifting dust, fixed behind everything */
+.dust {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Header and navigation
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--color-line);
+  background: linear-gradient(rgb(11 13 16 / 94%), rgb(11 13 16 / 75%));
+  backdrop-filter: blur(6px);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 22px;
+  min-height: var(--nav-height);
+}
+
+.nav-name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
+  color: var(--color-text);
+  font: 500 21px/1 var(--font-display);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--color-text);
+}
+
+/* Hero
+   ========================================================================== */
+
+.hero {
+  padding-top: 72px;
+  text-align: center;
+}
+
+.hero-emblem {
+  width: 170px;
+  height: 170px;
+  margin: 0 auto 22px;
+  filter: drop-shadow(0 0 18px rgb(var(--accent-rgb) / 18%));
+  animation: spin 60s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7vw, 76px);
+  line-height: 1;
+}
+
+.hero-tagline {
+  max-width: 34ch;
+  margin: 12px auto 10px;
+  color: var(--color-text-italic);
+  font-size: clamp(21px, 2.6vw, 26px);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.hero-intro {
+  max-width: 52ch;
+  margin: 0 auto;
+  color: var(--color-text-muted);
+  font-size: 16px;
+}
+
+/* Ornamental divider between sections: the crest on a thin rule */
+.divider {
+  position: relative;
+  width: min(400px, 86%);
+  margin: 30px auto 34px;
+  opacity: 0.75;
+}
+
+/* the rule, behind the crest, level with its lower curls */
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 62.5%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgb(var(--bone-rgb) / 30%);
+}
+
+.divider img {
+  position: relative;
+  width: 100%;
+}
+
+/* Sections
+   ========================================================================== */
+
+.section {
+  padding: 26px 0 40px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.section-head h2 {
+  font-size: clamp(34px, 4vw, 44px);
+}
+
+.section-head p {
+  max-width: 60ch;
+  color: var(--color-text-dim);
+  font-size: 15px;
+}
+
+.subheading {
+  margin: 30px 0 16px;
+  font-size: 26px;
+}
+
+.section-head + .subheading {
+  margin-top: 6px;
+}
+
+/* Ornate frames
+   Journal cards and entry pages get a double border, a crest on the top
+   edge and hooked corners. The script adds the ornament images.
+   ========================================================================== */
+
+.entry-card,
+.entry-page {
+  position: relative;
+  border: 1px solid var(--color-line);
+  background: var(--color-card);
+}
+
+/* the faint inner border */
+.entry-card::before,
+.entry-page::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgb(var(--bone-rgb) / 8%);
+  pointer-events: none;
+}
+
+.ornament {
+  position: absolute;
+  max-width: none;
+  opacity: 0.85;
+  pointer-events: none;
+  transition:
+    filter 0.3s,
+    opacity 0.3s;
+}
+
+.ornament[class*='corner-'] {
+  --offset: calc(var(--corner-size) * -0.117);
+
+  width: var(--corner-size);
+  height: var(--corner-size);
+}
+
+.corner-top-left {
+  top: var(--offset);
+  left: var(--offset);
+}
+
+.corner-top-right {
+  top: var(--offset);
+  right: var(--offset);
+  transform: scaleX(-1);
+}
+
+.corner-bottom-left {
+  bottom: var(--offset);
+  left: var(--offset);
+  transform: scaleY(-1);
+}
+
+.corner-bottom-right {
+  right: var(--offset);
+  bottom: var(--offset);
+  transform: scale(-1, -1);
+}
+
+.ornament[class*='crest-'] {
+  left: 50%;
+  width: var(--crest-width);
+  height: calc(var(--crest-width) * 0.2);
+}
+
+.crest-top {
+  top: calc(var(--crest-width) * -0.125);
+  transform: translateX(-50%);
+}
+
+.crest-bottom {
+  bottom: calc(var(--crest-width) * -0.125);
+  transform: translateX(-50%) scaleY(-1);
+}
+
+@media (width <= 600px) {
+  .entry-card {
+    --corner-size: 50px;
+    --crest-width: 180px;
+  }
+
+  .entry-page {
+    --corner-size: 76px;
+    --crest-width: 250px;
+  }
+}
+
+/* Journal: card grid
+   ========================================================================== */
+
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 44px 22px;
+  padding-top: 26px;
+}
+
+.entry-grid > li {
+  display: grid;
+}
+
+.entry-card {
+  --corner-size: 58px;
+  --crest-width: 200px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 220px;
+  padding: 22px 20px 18px;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+
+.entry-card:hover,
+.entry-card:focus-visible {
+  border-color: rgb(var(--bone-rgb) / 50%);
+  box-shadow: 0 0 34px rgb(var(--accent-rgb) / 10%);
+  transform: translateY(-2px);
+}
+
+.entry-card:hover .ornament,
+.entry-card:focus-visible .ornament {
+  opacity: 1;
+  filter: drop-shadow(0 0 5px rgb(var(--accent-rgb) / 50%));
+}
+
+.entry-card .icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 8px;
+}
+
+.entry-card h3 {
+  font-size: 25px;
+}
+
+.entry-card p {
+  flex: 1;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.entry-card small {
+  color: var(--color-text-dim);
+  font-size: 13px;
+}
+
+.entry-card.is-unfinished {
+  border-style: dashed;
+}
+
+/* Journal: entry page
+   ========================================================================== */
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 6px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--color-text);
+}
+
+.entry-page {
+  --corner-size: 116px;
+  --crest-width: 340px;
+
+  margin: 48px 0 44px;
+  padding: 34px clamp(20px, 5vw, 56px) 40px;
+
+  /* When an entry opens, scroll it to just below the back link
+     (back link height + its margin + this page's top margin). */
+  scroll-margin-top: calc(44px + 6px + 48px);
+}
+
+.entry-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+.entry-header .icon {
+  width: 54px;
+  height: 54px;
+}
+
+.entry-page h2 {
+  font-size: clamp(24px, 7.5vw, 52px);
+}
+
+/* On phones, put the icon above the title so long one-word titles fit. */
+@media (width <= 600px) {
+  .entry-header {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .entry-header .icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.entry-page h3 {
+  margin: 28px 0 10px;
+  font-size: 25px;
+}
+
+.entry-meta {
+  margin-top: 4px;
+  color: var(--color-text-dim);
+  font-size: 15px;
+}
+
+.entry-aim {
+  max-width: 46ch;
+  margin: 18px 0 8px;
+  color: var(--color-text-italic);
+  font-size: 23px;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.entry-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: start;
+  gap: 36px;
+}
+
+.diamond-list li {
+  position: relative;
+  margin: 8px 0;
+  padding-left: 22px;
+  color: var(--color-text-soft);
+}
+
+.diamond-list li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--color-accent);
+  transform: rotate(45deg);
+}
+
+.diamond-list.is-planned li {
+  color: var(--color-text-muted);
+}
+
+.diamond-list.is-planned li::before {
+  border-style: dashed;
+  border-color: var(--color-text-dim);
+}
+
+.entry-stack {
+  margin-top: 22px;
+  color: var(--color-text-dim);
+  font-size: 15px;
+}
+
+.code-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+}
+
+figure img {
+  width: 100%;
+  border: 1px solid var(--color-line);
+}
+
+figcaption {
+  margin-top: 8px;
+  color: var(--color-text-dim);
+  font-size: 14px;
+}
+
+/* State machine diagram (Game Systems) */
+.fsm {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--color-text);
+}
+
+.fsm-transitions {
+  fill: none;
+  stroke: currentcolor;
+  stroke-opacity: 0.7;
+  stroke-width: 1.2;
+}
+
+.fsm-states rect {
+  fill: none;
+  stroke: currentcolor;
+  stroke-opacity: 0.6;
+}
+
+.fsm .is-forced {
+  stroke-dasharray: 4 4;
+}
+
+.fsm text {
+  fill: currentcolor;
+  font-style: italic;
+  text-anchor: middle;
+}
+
+.fsm-states text {
+  font-size: 18px;
+}
+
+.fsm-labels text {
+  fill-opacity: 0.6;
+  font-size: 13px;
+}
+
+/* Benchmark bars (Matchmaking). The rows share the outer grid's columns
+   (subgrid), so labels, bars and numbers line up at any width. */
+.bars {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.bars li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.bar {
+  position: relative;
+  width: var(--value);
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.bar::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--color-accent);
+  background: var(--color-bg);
+  transform: rotate(45deg);
+}
+
+.bars li > :last-child {
+  color: var(--color-text);
+  text-align: right;
+}
+
+/* Live matchmaking simulation */
+.sim {
+  padding: 12px;
+  border: 1px solid var(--color-line);
+  background: #080a0c;
+}
+
+.sim canvas {
+  display: block;
+  width: 100%;
+  height: 300px;
+}
+
+.sim-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 8px 2px 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-stats b {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Page-turn arrows
+   Fixed to the sides of the screen while an entry is open. They sit in the
+   margins on wide screens and shrink to the edges on narrow ones.
+   ========================================================================== */
+
+.page-turn a {
+  position: fixed;
+  top: 50%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 110px;
+  color: var(--color-text-italic);
+  text-decoration: none;
+  transform: translateY(-50%);
+  transition:
+    color 0.3s,
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+.page-turn img {
+  width: 76px;
+  height: 190px;
+  opacity: 0.85;
+  transition:
+    filter 0.3s,
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+/* The arrow image points left; flip it for "next". */
+.page-turn-next img {
+  transform: scaleX(-1);
+}
+
+.page-turn-prev {
+  left: max(10px, calc(50vw - var(--content-width) / 2 - 118px));
+}
+
+.page-turn-next {
+  right: max(10px, calc(50vw - var(--content-width) / 2 - 118px));
+}
+
+.page-turn-label {
+  font: 500 14px/1.25 var(--font-display);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.page-turn a:hover,
+.page-turn a:focus-visible {
+  color: var(--color-text);
+}
+
+.page-turn a:hover img,
+.page-turn a:focus-visible img {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgb(var(--accent-rgb) / 55%));
+}
+
+.page-turn-prev:hover img {
+  transform: translateX(-4px);
+}
+
+.page-turn-next:hover img {
+  transform: scaleX(-1) translateX(-4px);
+}
+
+/* Hidden while the entry page isn't behind the arrows */
+.page-turn.is-away a {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* No side margin: make room beside the page and drop the labels
+   (the name still shows as a tooltip). */
+@media (width <= 1359px) {
+  .entry-view {
+    padding: 0 70px;
+  }
+
+  .page-turn a {
+    width: auto;
+  }
+
+  .page-turn-prev {
+    left: 6px;
+  }
+
+  .page-turn-next {
+    right: 6px;
+  }
+
+  .page-turn img {
+    width: 54px;
+    height: 136px;
+  }
+
+  .page-turn-label {
+    display: none;
+  }
+}
+
+@media (width <= 700px) {
+  .entry-view {
+    padding: 0 22px;
+  }
+
+  .page-turn-prev {
+    left: 0;
+  }
+
+  .page-turn-next {
+    right: 0;
+  }
+
+  .page-turn img {
+    width: 32px;
+    height: 80px;
+  }
+}
+
+/* Skills
+   ========================================================================== */
+
+.core-stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 14px;
+}
+
+.core-stack > div {
+  padding: 16px 18px 14px;
+  border: 1px solid var(--color-line);
+  background: var(--color-card);
+}
+
+.core-stack dt {
+  color: var(--color-accent);
+  font: 500 21px/1.2 var(--font-display);
+}
+
+.core-stack dd {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.toolbox {
+  border-top: 1px solid var(--color-line);
+}
+
+.toolbox-row {
+  display: grid;
+  grid-template-columns: 13em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.toolbox dt {
+  color: var(--color-text);
+  font: 500 17px/1.25 var(--font-display);
+}
+
+.toolbox-count {
+  margin-left: 8px;
+  color: var(--color-text-dim);
+  font: 14px var(--font-body);
+}
+
+.toolbox ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbox li {
+  padding: 2px 11px;
+  border: 1px solid var(--color-line);
+  color: var(--color-text-soft);
+  font-size: 15px;
+}
+
+@media (width <= 600px) {
+  .toolbox-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Records
+   ========================================================================== */
+
+.records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px 64px;
+}
+
+.records .subheading {
+  margin-top: 0;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 28px;
+}
+
+/* the vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 6px;
+  width: 1px;
+  background: var(--color-line);
+}
+
+.record {
+  position: relative;
+  padding: 4px 0 22px;
+}
+
+/* the diamond on the line */
+.record::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: -27px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--color-accent);
+  background: var(--color-bg);
+  transform: rotate(45deg);
+}
+
+.record-date {
+  color: var(--color-text-dim);
+  font-size: 14px;
+}
+
+.record h4 {
+  font-size: 24px;
+}
+
+.record-place {
+  margin-top: 2px;
+  color: var(--color-text-italic);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.record-place + p {
+  max-width: 62ch;
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+@media (width <= 860px) {
+  .records {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .records > div + div .subheading {
+    margin-top: 18px;
+  }
+}
+
+/* Letters (contact)
+   ========================================================================== */
+
+.letters {
+  padding: 40px 0 70px;
+  text-align: center;
+}
+
+.letters h2 {
+  margin-bottom: 22px;
+  font-size: clamp(34px, 4vw, 44px);
+}
+
+.letters p {
+  max-width: 46ch;
+  margin: 0 auto 22px;
+  color: var(--color-text-muted);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--color-line);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color 0.3s;
+}
+
+.contact-links a:hover {
+  border-color: rgb(var(--bone-rgb) / 55%);
+}
+
+.contact-links small {
+  color: var(--color-text-dim);
+}
+
+/* Footer
+   ========================================================================== */
+
+.site-footer {
+  padding: 0 22px 40px;
+  color: var(--color-text-dim);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* The emblem file is bone-colored; dim it to match the footer text. */
+.footer-emblem {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 8px;
+  filter: brightness(0.55);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 22px;
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--color-text);
+}
+
+/* Small screens
+   ========================================================================== */
+
+@media (width <= 760px) {
+  .hero {
+    padding-top: 48px;
+  }
+
+  .entry-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sim canvas {
+    height: 240px;
+  }
+}
+
+/* Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-emblem {
+    animation: none;
+  }
+
+  .entry-card,
+  .page-turn img {
+    transition: none;
+  }
+
+  .entry-card:hover,
+  .entry-card:focus-visible {
+    transform: none;
+  }
+
+  .page-turn-prev:hover img {
+    transform: none;
+  }
+
+  .page-turn-next:hover img {
+    transform: scaleX(-1);
+  }
+}
