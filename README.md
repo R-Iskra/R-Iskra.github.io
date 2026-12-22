@@ -24,7 +24,6 @@ assets/ornaments/     the crest, the frame corner and the page-turn arrow
 assets/icons/         one icon per journal entry
 assets/*.png          images used by journal entries
 favicon.svg           browser tab icon
-.nojekyll             tells GitHub Pages to skip Jekyll and serve the files as they are
 ```
 
 ## Without JavaScript
